@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="المحيط العربي: منهج اللغة العربية للثانوية في مصر مع تتبع التقدم وإعراب تفاعلي وبنك أسئلة.">
+<title>المحيط العربي | المنصة الذكية للغة العربية</title>
+<style>
+  :root {
+    --bg: #060b19;
+    --bg-card: rgba(15, 23, 42, 0.72);
+    --bg-glass: rgba(30, 41, 59, 0.55);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --gold: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.35);
+    --border: rgba(148, 163, 184, 0.16);
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --bg-glass: rgba(241, 245, 249, 0.85);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1d4ed8;
+    --primary-glow: rgba(29, 78, 216, 0.25);
+    --gold: #d97706;
+    --gold-glow: rgba(217, 119, 6, 0.25);
+    --border: rgba(15, 23, 42, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .ambient-glow {
+    position: fixed;
+    top: -15%;
+    right: -10%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ambient-glow-2 {
+    position: fixed;
+    bottom: -15%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+  .btn {
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 0.9rem;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--primary-glow);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #d97706);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--gold-glow);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .container { max-width: 1220px; margin: 0 auto; padding: 2.5rem 5%; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 3.5rem 5%;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+  @media(max-width: 850px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+  .badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--gold);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.7rem; line-height: 1.25; margin-bottom: 1rem; font-weight: 900; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.8rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  @media(max-width: 850px) { .hero-actions { justify-content: center; } }
+  .card {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .stat-box {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-box h3 { font-size: 1.5rem; color: var(--gold); }
+  .stat-box p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 2.2rem;
+  }
+  .section-title h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .section-title p { color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .course-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+  .course-tag {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    margin-bottom: 0.8rem;
+    width: fit-content;
+  }
+  .course-card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+  .course-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
+  .course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .price { font-weight: 800; color: var(--gold); font-size: 1.1rem; }
+
+  /* Dashboard & Smart Lab */
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .countdown-pill {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  .result-box {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin-top: 1rem;
+  }
+  .word-chip {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    margin: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  /* Flashcards */
+  .flashcard-container {
+    perspective: 1000px;
+    max-width: 520px;
+    margin: 1rem auto;
+    cursor: pointer;
+  }
+  .flashcard {
+    width: 100%;
+    min-height: 190px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--gold);
+    background: var(--bg-glass);
+    text-align: center;
+  }
+  .flashcard-back {
+    transform: rotateY(180deg);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  /* Two Column Split */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 1.5rem;
+  }
+  @media(max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .quiz-option:hover { border-color: var(--gold); }
+  .quiz-option.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Honor Board Empty State */
+  .honor-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+  }
+  .honor-my-rank {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  /* Modals & DRM Player */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+  }
+  .drm-screen {
+    background: #000;
+    border-radius: 12px;
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin: 1rem 0;
+    border: 1px solid #334155;
+  }
+  .drm-watermark {
+    position: absolute;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 700;
+    pointer-events: none;
+    animation: floatWatermark 9s infinite alternate ease-in-out;
+  }
+  @keyframes floatWatermark {
+    0% { top: 12%; right: 10%; }
+    50% { top: 72%; right: 55%; }
+    100% { top: 25%; right: 65%; }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--bg-card);
+    border-right: 4px solid var(--gold);
+    color: var(--text);
+    padding: 0.9rem 1.3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 300;
+    display: none;
+    font-weight: 700;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    text-align: center;
+    margin-top: 3rem;
+    background: var(--bg-card);
+  }
+  .dev-badge {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.5rem 1.3rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(59, 130, 246, 0.18));
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+
+.bar{height:8px;background:var(--border);border-radius:4px;margin:.4rem 0 .8rem;overflow:hidden}.bar i{display:block;height:100%;background:var(--success);width:0;transition:width .3s}
+.pc{font-size:.88rem;color:var(--text-muted)}.course-card h4{color:var(--gold);margin:.7rem 0 .2rem;font-size:1rem}
+.course-card label{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer;color:var(--text-muted);font-size:.92rem;padding:.1rem 0}.course-card label.on{text-decoration:line-through;opacity:.6}
+.course-card input{width:auto;margin:.35rem 0 0;accent-color:var(--success)}
+.samp button{font:inherit;background:none;border:0;border-bottom:3px dashed var(--text-muted);color:var(--text);margin:.2rem .5rem;cursor:pointer}.samp button.on{background:var(--gold);color:#111;border-bottom-style:solid}
+.quiz-option.correct{background:var(--success);color:#fff;border-color:var(--success)}.quiz-option.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.qx{color:var(--text-muted);font-size:.9rem;margin:.2rem 0 0}.slogan{font-weight:800;color:var(--gold);margin-top:.8rem}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lbtn{font:inherit;font-size:.8rem;background:var(--gold);color:#111;border:0;border-radius:6px;padding:.05rem .5rem;margin-inline-start:.4rem;cursor:pointer}
+#planner{margin:0 0 1rem}
+.modal-backdrop{backdrop-filter:blur(6px)}
+.modal-backdrop.open .modal-box{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.modal-box.tool{max-width:680px;max-height:88vh;overflow:auto}.modal-box h3{padding-inline-start:2.4rem}
+.x{position:absolute;top:.8rem;left:.8rem;background:var(--bg-glass);border:1px solid var(--border);color:var(--text);width:2rem;height:2rem;border-radius:50%;cursor:pointer}
+.x:hover{background:var(--gold);color:#111}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.tool{display:flex;flex-direction:column;gap:.3rem;align-items:center;text-align:center;padding:1.2rem .8rem;border-radius:16px;border:1px solid var(--border);background:var(--bg-glass);color:var(--text);cursor:pointer;transition:.25s;font-family:inherit}
+.tool span{font-size:2rem}.tool small{color:var(--text-muted)}
+.tool:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 25px var(--gold-glow)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}.step{text-align:center}
+.step i{display:inline-grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--gold));color:#fff;font-style:normal;font-weight:900;font-size:1.3rem;margin-bottom:.6rem}
+.step p{color:var(--text-muted)}.wave{display:block;width:100%;height:60px}
+.section-title h2::after{content:"";display:block;width:60px;height:4px;margin:.6rem auto 0;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--gold))}
+.hero>.card{animation:flt 5s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-8px)}}
+.stat-box{transition:.25s}.stat-box:hover{transform:translateY(-3px);border-color:var(--gold)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.js .reveal:not(.in){opacity:0}.js .reveal.in{animation:up .6s backwards}
+.conf{position:fixed;top:-2rem;z-index:400;font-size:1.4rem;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal:not(.in){opacity:1}}
+.vstage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.vstage iframe,.vstage video{width:100%;height:100%;border:0;display:block}
+.vmark{position:absolute;top:10%;right:8%;font-size:.85rem;color:rgba(255,255,255,.4);font-weight:700;pointer-events:none;animation:wm 12s infinite alternate ease-in-out}
+@keyframes wm{0%{top:10%;right:8%}50%{top:75%;right:50%}100%{top:30%;right:68%}}
+#splash{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;text-align:center;animation:splashOut .7s 1.3s forwards}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.sp-e{font-size:4rem;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}
+.sp-t{font-weight:900;font-size:1.6rem;color:var(--gold);margin-top:.5rem}
+#sp{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--primary));z-index:500}
+.bubbles{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bubbles span{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.3),rgba(96,165,250,.12));animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120vh)}}
+.typed{min-height:2rem;font-weight:800;color:var(--gold);font-size:1.3rem;margin-bottom:1.2rem}
+.typed::after{content:"|";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.fab{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:.6rem;z-index:150}
+.fab button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--bg-card);color:var(--text);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.25s;display:grid;place-items:center;font-family:inherit}
+.fab button:hover{transform:scale(1.1) rotate(-6deg)}
+.sres{display:block;width:100%;text-align:right;padding:.7rem 1rem;margin-top:.4rem;border-radius:10px;border:1px solid var(--border);background:var(--bg-glass);color:var(--text);cursor:pointer;font-family:inherit;transition:.2s}
+.sres:hover,.sres:focus-visible{border-color:var(--gold);transform:translateX(-4px)}
+details{border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0;background:var(--bg-glass)}summary{cursor:pointer;font-weight:700}details p{color:var(--text-muted);margin-top:.4rem}
+.toast{animation:slideIn .35s ease}@keyframes slideIn{from{transform:translateX(-30px);opacity:0}}
+.btn:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){#splash,.bubbles{display:none}}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true"><div><div class="sp-e">🌊</div><div class="sp-t">المحيط العربي</div></div></div>
+<div id="sp"></div>
+<div class="ambient-glow"></div>
+<div class="ambient-glow-2"></div>
+
+<header>
+  <div class="logo">🌊 المحيط العربي</div>
+  <nav>
+    <a href="#courses">المنهج</a>
+    <a href="#lectures">المحاضرات</a>
+    <a href="#dashboard">مختبر المذاكرة</a>
+    <a href="#quiz-section">بنك الأسئلة</a>
+    <button class="btn btn-outline" onclick="openSearch()" aria-label="بحث سريع" title="بحث (Ctrl+K)">🔍</button>
+    <button class="btn btn-outline" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
+    <button class="btn btn-primary" onclick="openModal('authModal')">بياناتي</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="badge">✨ منصة مجانية لطلاب الثانوية في مصر</span>
+    <h1>أبحِر في <span>المحيط العربي</span> نحو الدرجة النهائية</h1>
+    <p>دروس المنهج مع تتبّع تقدمك، وإعراب تفاعلي، ومعجم مصغّر، وبنك أسئلة بشرح بعد كل إجابة.</p>
+    <div class="typed" id="typed" aria-hidden="true"></div>
+    <div class="hero-actions">
+      <a href="#dashboard" class="btn btn-gold">ادخل مختبر التفوق الذكي</a>
+      <a href="#courses" class="btn btn-outline">استكشف المحاضرات</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><h3 id="stL">0</h3><p>درسًا في المنهج</p></div>
+      <div class="stat-box"><h3 id="stQ">0</h3><p>سؤالًا بشرح الإجابة</p></div>
+      <div class="stat-box"><h3>مجانًا</h3><p>بدون اشتراك</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom: 1rem; color: var(--gold);">🧭 خريطة التفوق في المنصة</h3>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
+      <li>✅ <strong>المنهج:</strong> دروس كل صف مع تتبع تقدمك.</li>
+      <li>✅ <strong>الإعراب التفاعلي:</strong> اضغط على أي كلمة لترى إعرابها.</li>
+      <li>✅ <strong>معجم مصغّر:</strong> المعنى والمضاد والجذر.</li>
+      <li>✅ <strong>بنك أسئلة:</strong> شرح بعد كل إجابة وحفظ لنتيجتك.</li>
+    </ul>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 V80 H0Z" fill="var(--bg-card)"/></svg>
+<section class="container" id="steps">
+  <div class="section-title"><h2>كيف تبدأ؟</h2><p>ثلاث خطوات بسيطة نحو التفوق</p></div>
+  <div class="steps">
+    <div class="card step"><i>1</i><h3>اختر صفك</h3><p>سجّل اسمك وصفك وحدّد موعد امتحانك لتحصل على خطة يومية.</p></div>
+    <div class="card step"><i>2</i><h3>ذاكر الدروس</h3><p>افتح الدرس، اقرأ القاعدة والأمثلة، ثم ضع علامة ✓ عند إنهائه.</p></div>
+    <div class="card step"><i>3</i><h3>اختبر نفسك</h3><p>حل امتحانًا مؤقتًا وراجع أخطاءك حتى تتقنها.</p></div>
+  </div>
+</section>
+
+<section class="container" id="courses">
+  <div class="section-title">
+    <h2>📚 منهج الثانوية</h2>
+    <p>ضع علامة ✓ على كل درس تنهيه، ويُحفظ تقدمك على جهازك</p>
+  </div>
+  <div class="filter-bar">
+    <button class="btn btn-primary" onclick="filterCourses('all', this)">الكل</button>
+    <button class="btn btn-outline" onclick="filterCourses('1sec', this)">الأول الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('2sec', this)">الثاني الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('3sec', this)">الثالث الثانوي</button>
+  </div>
+  <div class="courses-grid" id="coursesGrid"></div>
+  <p style="color:var(--text-muted);text-align:center;margin-top:1.2rem;font-size:.9rem">بُنيت القوائم على توزيعات منشورة للمنهج المصري، وقد تتغير مع نظام البكالوريا. راجع كتاب مدرستك للتأكد.</p>
+</section></section>
+
+<section class="container" id="lectures">
+  <div class="section-title"><h2>🎬 المحاضرات</h2><p>شاهد الشرح داخل المنصة، وتُحفظ ملاحظاتك ومكان توقفك</p></div>
+  <div style="max-width:260px;margin:0 auto 1.5rem"><select id="lecGrade" aria-label="الصف"><option value="all">كل الصفوف</option><option value="1sec">الصف الأول الثانوي</option><option value="2sec">الصف الثاني الثانوي</option><option value="3sec">الصف الثالث الثانوي</option></select></div>
+  <div class="courses-grid" id="lecList"></div>
+</section>
+
+<section class="container" id="dashboard">
+  <div class="card">
+    <div class="dashboard-header">
+      <div>
+        <h2>🎓 لوحة الطالب ومختبر التفوق الذكي</h2>
+        <p style="color: var(--text-muted);">مرحباً بك يا <strong id="studentNameDisplay" style="color: var(--gold);">طالب المحيط</strong></p>
+      </div>
+      <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+        <input type="date" id="examDate" aria-label="موعد الامتحان" style="width:auto;margin:0"><span class="countdown-pill" id="examCountdown">حدّد موعد امتحانك</span>
+        <button class="btn btn-outline" onclick="openProfile()">👤 ملفي</button>
+        <span class="badge" style="margin:0;">🔥 <span id="streak">0</span> يوم متتالٍ</span>
+        <span class="badge" style="margin:0;">🏆 نقاطك: <span id="studentPoints">0</span> نقطة</span>
+      </div>
+    </div>
+
+    <p id="planner" class="result-box" aria-live="polite"></p>
+    <div class="tools">
+      <button class="tool" onclick="openTool('tab-ai','🧩 الإعراب التفاعلي')"><span>🧩</span><b>الإعراب التفاعلي</b><small>اضغط على كلمة لترى إعرابها</small></button>
+      <button class="tool" onclick="openTool('tab-dict','📖 المعجم المصغّر')"><span>📖</span><b>المعجم المصغّر</b><small>المعنى والمضاد والجذر</small></button>
+      <button class="tool" onclick="openTool('tab-essay','✍️ فحص التعبير')"><span>✍️</span><b>فحص التعبير</b><small>ترقيم وإملاء شائع</small></button>
+      <button class="tool" onclick="openTool('tab-cards','🗂️ بطاقات الاستذكار')"><span>🗂️</span><b>بطاقات الاستذكار</b><small>قواعد في سطر</small></button>
+      <button class="tool" onclick="openTool('tab-code','⏱️ مؤقت المذاكرة')"><span>⏱️</span><b>مؤقت المذاكرة</b><small>25 دقيقة تركيز</small></button>
+      <button class="tool" onclick="startExam('full')"><span>📝</span><b>امتحان مؤقت</b><small>12 سؤالًا في 10 دقائق</small></button>
+      <button class="tool" onclick="startExam('wrong')"><span>🔁</span><b>راجع أخطائي</b><small>أسئلة أخطأت فيها</small></button>
+    </div>
+
+    <!-- Tab 1: AI Grammar & Rhetoric -->
+    <div id="tab-ai" class="tab-panel active">
+      <h3>🧩 الإعراب التفاعلي</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">اختر جملة ثم اضغط على أي كلمة لترى إعرابها:</p>
+      <select id="sampSel" onchange="showSamp()"></select>
+      <div id="sampWords" style="font-size:1.6rem"></div>
+      <div id="aiResult" class="result-box" aria-live="polite">اضغط على كلمة.</div>
+    </div>
+
+    <!-- Tab 2: Instant Dictionary -->
+    <div id="tab-dict" class="tab-panel">
+      <h3>📖 المعجم اللغوي الفوري</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">ابحث عن أي كلمة لمعرفة معناها، مضادها، جمعها، وجذرها اللغوي (جرّب: السؤدد، يرنو، جلي، شتات، وجل، أناة، وفير، فطنة):</p>
+      <div style="display: flex; gap: 0.6rem;">
+        <input type="text" id="dictInput" placeholder="اكتب الكلمة هنا..." style="margin-bottom:0;">
+        <button class="btn btn-primary" onclick="lookupWord()">بحث</button>
+      </div>
+      <div id="dictResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Tab 3: Essay Corrector -->
+    <div id="tab-essay" class="tab-panel">
+      <h3>✍️ مصحح التعبير والمقالات</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">فحص سريع لعدد الكلمات والترقيم وأخطاء إملائية شائعة (لا يغني عن مراجعة معلمك):</p>
+      <textarea id="essayInput" rows="4" placeholder="اكتب موضوع التعبير أو الفقرة هنا..."></textarea>
+      <button class="btn btn-gold" onclick="checkEssay()">فحص سريع</button>
+      <div id="essayResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Tab 4: Flashcards -->
+    <div id="tab-cards" class="tab-panel">
+      <h3 style="text-align:center;">🗂️ بطاقات الاستذكار السريعة (اضغط لقلب البطاقة)</h3>
+      <div class="flashcard-container" onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
+        <div class="flashcard" id="flashcardEl">
+          <div class="flashcard-face">
+            <span class="badge">سؤال / قاعدة</span>
+            <h3 id="cardFront">ما إعراب الاسم الواقع بعد «لولا»؟</h3>
+            <small style="color: var(--text-muted); margin-top: 0.8rem;">اضغط لرؤية الإجابة</small>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="badge">الإجابة النموذجية</span>
+            <p id="cardBack" style="font-weight:700;">يُعرب مبتدأ مرفوعاً، وخبره محذوف وجوباً تقديره «موجود».</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 1rem;">
+        <button class="btn btn-outline" onclick="nextCard()">البطاقة التالية ⬅️</button>
+      </div>
+    </div>
+
+    <div id="tab-code" class="tab-panel">
+      <h3>⏱️ مؤقت المذاكرة (Pomodoro)</h3>
+      <p style="color: var(--text-muted);">25 دقيقة تركيز ثم استراحة قصيرة.</p>
+      <div id="timerDisplay" style="font-size:2.2rem;font-weight:900;color:var(--gold);margin:.5rem 0">25:00</div>
+      <div style="display:flex;gap:.6rem"><button class="btn btn-gold" onclick="startTimer()">بدء</button><button class="btn btn-outline" onclick="resetTimer()">إعادة ضبط</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="quiz-section">
+  <div class="two-col">
+    <!-- Smart Question Bank -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h3>🧠 بنك الأسئلة الذكي التكيّفي</h3>
+        <select id="quizBranch" onchange="loadQuiz()" style="width:auto; margin:0;">
+          <option value="nahw">فرع النحو</option>
+          <option value="balagha">فرع البلاغة</option>
+          <option value="adab">فرع الأدب</option>
+        </select>
+      </div>
+      <div id="quizContainer"></div>
+      <button class="btn btn-gold" id="subBtn" style="margin-top:0.8rem;" onclick="submitQuiz()">تصحيح الإجابات</button>
+      <div id="quizScoreBox" class="result-box" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:.5rem">🏆 سجل إنجازاتك</h3>
+      <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:1rem">يعرض تقدمك على هذا الجهاز فقط.</p>
+      <div id="ach"></div>
+      <div style="display:grid;gap:.6rem;margin-top:1rem"><button class="btn btn-gold" onclick="startExam('full')">⏱️ امتحان مؤقت (12 سؤالًا)</button><button class="btn btn-outline" onclick="startExam('wrong')">🔁 راجع أخطائي</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="justify-content:center; margin-bottom:0.5rem;">🌊 منصة المحيط العربي</div>
+  <p style="color: var(--text-muted); font-size: 0.9rem;">جميع الحقوق محفوظة © 2026 - بيئة تعليمية ذكية لطلاب المرحلة الثانوية</p>
+  <div class="dev-badge">💻 مطور : محمد عوض</div>
+  <p class="slogan">من عقل مبدع إليك</p>
+</footer>
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-label="بيانات الطالب">
+  <div class="modal-box">
+    <h3 style="margin-bottom:.6rem">👤 بيانات الطالب</h3>
+    <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:1rem">تُحفظ على جهازك فقط ولا تُرسل لأي خادم.</p>
+    <input type="text" id="regName" placeholder="اسم الطالب">
+    <select id="regGrade"><option>الصف الأول الثانوي</option><option>الصف الثاني الثانوي</option><option>الصف الثالث الثانوي</option></select>
+    <div style="display:flex;gap:.7rem;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeModal('authModal')">إغلاق</button>
+      <button class="btn btn-primary" onclick="saveStudent()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-label="امتحان">
+  <div class="modal-box" style="max-width:640px;max-height:90vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><h3 id="exTitle">امتحان</h3><span class="countdown-pill" id="exTimer"></span></div>
+    <div id="exBody"></div>
+    <div id="exRes" class="result-box" style="display:none"></div>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem"><button class="btn btn-outline" onclick="closeExam()">إغلاق</button><button class="btn btn-primary" id="exBtn" onclick="finishExam()">إنهاء وتصحيح</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-label="درس">
+  <div class="modal-box" style="max-height:90vh;overflow:auto">
+    <h3 id="lsTitle"></h3><div id="lsBody"></div>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem"><button class="btn btn-outline" onclick="closeModal('lessonModal')">إغلاق</button><button class="btn btn-primary" id="lsDone"></button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="toolModal" role="dialog" aria-modal="true" aria-label="أداة">
+  <div class="modal-box tool"><h3 id="toolTitle" style="margin-bottom:1rem"></h3><div id="toolBody"></div></div>
+</div>
+<div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-label="ترحيب">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:3.2rem">🌊</div><h3 style="padding:0">أهلًا بك في المحيط العربي</h3>
+    <p style="color:var(--text-muted);margin:.6rem 0 1rem">منهج الثانوية: دروس وامتحانات وتتبّع لتقدمك، وكلها مجانية.</p>
+    <p style="margin-bottom:1.2rem">📘 دروس &nbsp; 📝 امتحانات &nbsp; 🔁 مراجعة أخطاء</p>
+    <button class="btn btn-gold" onclick="closeModal('welcomeModal');openModal('authModal')">ابدأ الآن</button>
+  </div>
+</div>
+<div class="modal-backdrop" id="celebModal" role="dialog" aria-modal="true" aria-label="تهنئة">
+  <div class="modal-box" style="text-align:center">
+    <div id="celebEmo" style="font-size:3.5rem">🏆</div><h3 id="celebT" style="padding:0"></h3>
+    <p id="celebM" style="color:var(--text-muted);margin:.6rem 0 1.2rem"></p>
+    <button class="btn btn-primary" onclick="closeModal('celebModal')">متابعة</button>
+  </div>
+</div>
+<div class="modal-backdrop" id="vidModal" role="dialog" aria-modal="true" aria-label="محاضرة">
+  <div class="modal-box" style="max-width:860px;max-height:92vh;overflow:auto">
+    <h3 id="vTitle" style="margin-bottom:.8rem"></h3>
+    <div id="vStage" class="vstage"></div>
+    <div id="vSpeed" style="margin:.6rem 0"></div>
+    <textarea id="vNotes" rows="3" placeholder="ملاحظاتك على المحاضرة (تُحفظ على جهازك)"></textarea>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal('vidModal')">إغلاق</button><button class="btn btn-primary" id="vDone" onclick="toggleWatched()"></button></div>
+  </div>
+</div>
+<div class="fab"><button id="topBtn" style="display:none" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى">↑</button><button onclick="openModal('helpModal')" aria-label="مساعدة">❓</button></div>
+<div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="بحث"><div class="modal-box" style="max-width:560px;align-self:flex-start;margin-top:8vh"><input id="sq" type="search" placeholder="ابحث عن درس أو أداة أو محاضرة..." autocomplete="off" style="margin-top:1.6rem"><div id="sr"></div></div></div>
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="مساعدة"><div class="modal-box" style="max-height:88vh;overflow:auto"><h3 style="margin-bottom:.8rem">❓ أسئلة شائعة</h3>
+<details><summary>أين يُحفظ تقدمي؟</summary><p>على هذا الجهاز وفي هذا المتصفح فقط، ولا يُرسل لأي خادم.</p></details>
+<details><summary>كيف أراجع أخطائي؟</summary><p>من لوحة الطالب اختر «راجع أخطائي»، وتُحفظ فيها الأسئلة التي أخطأت فيها.</p></details>
+<details><summary>كيف أبحث بسرعة؟</summary><p>اضغط زر 🔍 أو Ctrl+K لتبحث في الدروس والأدوات والمحاضرات.</p></details>
+<details><summary>هل المنصة مجانية؟</summary><p>نعم، المحتوى الحالي مجاني ولا يحتاج اشتراكًا.</p></details></div></div>
+<div class="modal-backdrop" id="profModal" role="dialog" aria-modal="true" aria-label="ملفي"><div class="modal-box" style="text-align:center"><h3 id="pName" style="padding:0"></h3>
+<svg width="150" height="150" viewBox="0 0 150 150" style="margin:1rem auto;display:block" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--border)" stroke-width="12"/><circle id="ring" cx="75" cy="75" r="62" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="390" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1s ease"/><text id="ringT" x="75" y="84" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">0%</text></svg>
+<div id="pStats"></div></div></div>
+<div class="toast" id="toastBox"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const W=new Set(st.get('m_wrong',[]));
+function showToast(m){const t=$('toastBox');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)}
+const root=document.documentElement;
+function themeBtn(){$('themeBtn').textContent=root.dataset.theme==='dark'?'☀️ نهاري':'🌙 ليلي'}
+function toggleTheme(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';st.set('m_theme',root.dataset.theme);themeBtn()}
+root.dataset.theme=st.get('m_theme','dark');themeBtn();
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'))});
+let S=st.get('m_student',{name:'طالب المحيط',grade:'الصف الأول الثانوي'});
+function showStudent(){$('studentNameDisplay').textContent=S.name;$('regName').value=S.name==='طالب المحيط'?'':S.name;$('regGrade').value=S.grade}
+function saveStudent(){const n=$('regName').value.trim();if(!n){showToast('⚠️ اكتب اسم الطالب');return}S={name:n,grade:$('regGrade').value};st.set('m_student',S);showStudent();renderAch();closeModal('authModal');showToast('🎉 أهلاً بك يا '+n)}
+function switchTab(id,btn){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');$(id).classList.add('active')}
+function filterCourses(g,btn){document.querySelectorAll('.filter-bar .btn').forEach(b=>b.className='btn btn-outline');btn.className='btn btn-primary';document.querySelectorAll('.course-card').forEach(c=>c.style.display=(g==='all'||c.dataset.grade===g)?'flex':'none')}
+/* المنهج */
+/* ===== قائمة المحاضرات: أضف محاضرة جديدة بسطر واحد =====
+   g: الصف (1sec أو 2sec أو 3sec) | t: عنوان الدرس كما في المنهج | title: عنوان المحاضرة
+   url: رابط https من يوتيوب (غير مدرج) أو فيميو أو Bunny أو ملف mp4 مباشر
+   مثال: {g:'1sec',t:'كاد وأخواتها',title:'شرح كاد وأخواتها',url:'https://youtu.be/XXXXXXXXXXX'} */
+const LECTURES=[
+{g:'1sec',t:'محاضرة عامة',title:'محاضرة المحيط',url:'https://youtu.be/kv_vflgsH8U'}
+];
+LECTURES.forEach((x,i)=>{x.id=x.id||('l'+i)});
+const WATCH=new Set(st.get('m_watched',[]));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LES={
+'كان التامة والناقصة':['<strong>الناقصة:</strong> تدخل على المبتدأ والخبر، فترفع الأول ويسمى اسمها، وتنصب الثاني ويسمى خبرها. مثال: كان الجوُّ جميلًا.','<strong>التامة:</strong> تكتفي بفاعل ولا تحتاج خبرًا، ومعناها «وُجد» أو «حدث». مثال: إن كان ذو عسرة فنظرة إلى ميسرة (ذو: فاعل).','<strong>مفتاح التمييز:</strong> إن استقام المعنى بـ«وُجد» أو «حدث» دون خبر فهي تامة.'],
+'كاد وأخواتها':['أفعال تدخل على المبتدأ والخبر، فترفع الأول اسمًا لها وتنصب الثاني خبرًا لها، ويكون خبرها جملة فعلها مضارع.','<strong>المقاربة:</strong> كاد، أوشك، كرب. <strong>الرجاء:</strong> عسى، حرى، اخلولق. <strong>الشروع:</strong> طفق، جعل، أخذ، شرع، بدأ.','مثال: كاد المطرُ يهطلُ. ويقترن خبر عسى وأوشك غالبًا بـ«أن»: عسى أن تنجحَ.'],
+'التشبيه وأنواعه':['<strong>أركانه:</strong> المشبه، المشبه به، الأداة، وجه الشبه.','<strong>مرسل:</strong> تُذكر الأداة. <strong>مؤكد:</strong> تُحذف الأداة. <strong>مجمل:</strong> يُحذف وجه الشبه. <strong>مفصل:</strong> يُذكر وجه الشبه.','<strong>بليغ:</strong> تُحذف الأداة ووجه الشبه، مثل: العلمُ نورٌ. <strong>تمثيلي:</strong> وجه الشبه صورة منتزعة من عدة أشياء.'],
+'الاستعارة':['الاستعارة تشبيه حُذف أحد طرفيه، فهي أبلغ منه.','<strong>تصريحية:</strong> يُذكر المشبه به ويُحذف المشبه. مثال: رأيت أسدًا يخطب (قصدت رجلًا شجاعًا).','<strong>مكنية:</strong> يُحذف المشبه به ويبقى شيء من لوازمه. مثال: ضحكت الأرضُ بالزهور (شبهت الأرض بإنسان وبقي الضحك).'],
+'علم البديع':['<strong>المحسنات المعنوية:</strong> الطباق وهو الجمع بين الشيء وضده، مثل: الليل والنهار (طباق إيجاب). والمقابلة وهي الجمع بين معنيين أو أكثر وما يقابلها.','<strong>المحسنات اللفظية:</strong> الجناس وهو تشابه لفظين في النطق مع اختلاف المعنى، والسجع وهو توافق الفاصلتين في الحرف الأخير.','عند الإعراب البلاغي اذكر المحسن ثم الكلمتين ثم أثره في المعنى.'],
+'أسلوب التعجب':['<strong>الصيغة الأولى:</strong> ما أفعلَه! مثل: ما أجملَ السماءَ!','<strong>الصيغة الثانية:</strong> أفعِلْ به! مثل: أجمِلْ بالسماءِ!','«ما» في الصيغة الأولى نكرة تامة بمعنى «شيء عظيم» مبتدأ، وجملة «أجمل السماء» خبرها. ويُشترط في فعل التعجب أن يكون ثلاثيًا تامًا مبنيًا للمعلوم قابلًا للتفاضل.']};
+const RAW={'1sec':['الصف الأول الثانوي','الأدب|العصر الجاهلي,عصر صدر الإسلام,العصر الأموي;البلاغة|التعبير الحقيقي والمجازي,التشبيه وأنواعه,الاستعارة,علم البديع,علم المعاني;النحو|كان التامة والناقصة,كاد وأخواتها,إعمال اسم الفاعل,إعمال صيغ المبالغة,إعمال اسم المفعول;القصة والقراءة|القصة المقررة,النص المتحرر'],
+'2sec':['الصف الثاني الثانوي','الأدب والنصوص|المعلقات: امرؤ القيس,النثر الجاهلي,الغزل في العصر العباسي,الأدب الأندلسي,المدرسة الرومانتيكية,الشعر الوطني وفن المقال;البلاغة|الإيجاز والإطناب,الأمر والنهي,الاستفهام والتمني والنداء,الأسلوب الخبري والتوكيد;النحو|نصب الفعل المضارع,أسلوب التعجب,أسلوب الاختصاص,أسماء الأفعال,لا النافية للجنس;القصة والقراءة|القصة المقررة,نص القراءة'],
+'3sec':['الصف الثالث الثانوي','الأدب والنصوص|مدرسة الديوان,مدرسة أبولو,النص المتحرر;البلاغة|الصورة الشعرية,تدريبات بلاغية;النحو|إعراب الاسم,تدريبات نحوية شاملة;القصة والقراءة|القصة المقررة,القراءة المتحررة;المراجعة|نماذج امتحانات سنوات سابقة']};
+const done=new Set(st.get('m_done',[]));
+let total=0;
+$('coursesGrid').innerHTML=Object.entries(RAW).map(([g,[name,txt]])=>{
+  const subs=txt.split(';').map(x=>{const[a,b]=x.split('|');return[a,b.split(',')]});
+  const n=subs.reduce((t,x)=>t+x[1].length,0);total+=n;
+  return `<div class="card course-card" data-grade="${g}" data-n="${n}" style="display:flex"><div><span class="course-tag">${name}</span><div class="pc"></div><div class="bar"><i></i></div>`+subs.map(([a,l])=>`<h4>${a}</h4>`+l.map(t=>`<label${done.has(g+'|'+t)?' class="on"':''}><input type="checkbox" data-k="${g}|${t}"${done.has(g+'|'+t)?' checked':''}>${t}${LES[t]?` <button type="button" class="lbtn" data-k="${g}|${t}">📖 الدرس</button>`:''}${LECTURES.some(l=>l.g===g&&l.t===t)?` <button type="button" class="lbtn" data-v="${g}|${t}">🎬</button>`:''}</label>`).join('')).join('')+`</div></div>`}).join('');
+function prog(){document.querySelectorAll('.course-card').forEach(c=>{const g=c.dataset.grade,n=+c.dataset.n,k=[...done].filter(x=>x.startsWith(g+'|')).length;c.querySelector('.pc').textContent='أنجزت '+k+' من '+n;c.querySelector('.bar i').style.width=(100*k/n)+'%'});renderAch()}
+$('coursesGrid').addEventListener('click',e=>{const b=e.target.closest('.lbtn');if(b){if(b.dataset.v){const[g,t]=b.dataset.v.split('|');openVideo(LECTURES.findIndex(l=>l.g===g&&l.t===t))}else openLesson(b.dataset.k)}});
+$('coursesGrid').addEventListener('change',e=>{const i=e.target;if(i.type!=='checkbox')return;i.checked?done.add(i.dataset.k):done.delete(i.dataset.k);i.parentElement.classList.toggle('on',i.checked);st.set('m_done',[...done]);prog();if(i.checked){const c=i.closest('.course-card');if(c&&[...done].filter(x=>x.startsWith(c.dataset.grade+'|')).length===+c.dataset.n)celebrate('🎓','أنهيت منهج الصف!','أحسنت! انتقل الآن للمراجعة والامتحانات.')}});
+/* الإعراب */
+const SAMP=[['قَرَأَ|فعل ماضٍ مبني على الفتح.','الطَّالِبُ|فاعل مرفوع وعلامة رفعه الضمة الظاهرة.','الدَّرْسَ|مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.'],
+['إِنَّ|حرف توكيد ونصب مبني على الفتح.','العِلْمَ|اسم إنّ منصوب وعلامة نصبه الفتحة الظاهرة.','نُورٌ|خبر إنّ مرفوع وعلامة رفعه الضمة الظاهرة.'],
+['كَانَ|فعل ماضٍ ناقص مبني على الفتح.','الجَوُّ|اسم كان مرفوع وعلامة رفعه الضمة الظاهرة.','جَمِيلًا|خبر كان منصوب وعلامة نصبه الفتحة الظاهرة.'],
+['لَوْلَا|حرف امتناع لوجود مبني على السكون.','العِلْمُ|مبتدأ مرفوع بالضمة، وخبره محذوف وجوبًا.','لَانْتَشَرَ|اللام واقعة في جواب لولا، وانتشر فعل ماضٍ مبني على الفتح.','الجَهْلُ|فاعل مرفوع وعلامة رفعه الضمة الظاهرة.']];
+$('sampSel').innerHTML=SAMP.map((x,i)=>`<option value="${i}">${x.map(w=>w.split('|')[0]).join(' ')}</option>`).join('');
+function showSamp(){const a=SAMP[+$('sampSel').value];$('aiResult').textContent='اضغط على كلمة.';const box=$('sampWords');box.className='samp';box.innerHTML='';a.forEach(w=>{const[x,p]=w.split('|'),b=document.createElement('button');b.textContent=x;b.onclick=()=>{box.querySelectorAll('button').forEach(y=>y.classList.remove('on'));b.classList.add('on');$('aiResult').textContent=x+': '+p};box.appendChild(b)})}
+/* المعجم */
+const DICT={سؤدد:['المجد والشرف والسيادة','الضعة والهوان','س و د'],يرنو:['يديم النظر إلى الشيء','يعرض عنه','ر ن و'],جلي:['واضح وظاهر','غامض وخفي','ج ل و'],شتات:['تفرّق وتباعد','اجتماع وألفة','ش ت ت'],وجل:['خوف وفزع','طمأنينة وأمان','و ج ل'],اناة:['تمهّل وتؤدة','عجلة وتسرّع','أ ن ي'],وفير:['كثير غزير','قليل شحيح','و ف ر'],فطنة:['ذكاء وسرعة فهم','غباء وبلادة','ف ط ن']};
+const norm=w=>w.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/^ال/,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();
+function lookupWord(){const w=$('dictInput').value.trim(),b=$('dictResult');if(!w){showToast('⚠️ أدخل كلمة للبحث');return}const e=DICT[norm(w)];b.innerHTML=e?`<h4 style="color:var(--gold);margin-bottom:.5rem">📖 «${w}»</h4><p><strong>المعنى:</strong> ${e[0]}</p><p><strong>المضاد:</strong> ${e[1]}</p><p><strong>الجذر:</strong> (${e[2]})</p>`:`<p>لم أجد «${w}» في المعجم المصغّر، وفيه ${Object.keys(DICT).length} كلمات فقط. راجع معجمًا كاملًا مثل «لسان العرب» أو «المعجم الوسيط».</p>`;b.style.display='block'}
+/* التعبير */
+function checkEssay(){const t=$('essayInput').value.trim(),b=$('essayResult');if(!t){showToast('⚠️ اكتب فقرة للفحص');return}
+const ws=t.split(/\s+/).map(w=>w.replace(/[،.؟!:؛"«»]/g,'')).filter(Boolean),n=[];
+if(ws.length<30)n.push('الفقرة قصيرة؛ وسّع أفكارك بأمثلة وشواهد.');
+if(!/[،.؟!]/.test(t))n.push('لا توجد علامات ترقيم؛ استخدم الفاصلة والنقطة.');
+const fix={الى:'إلى',هاذا:'هذا',لاكن:'لكن',اذا:'إذا',انا:'أنا',او:'أو'};
+[...new Set(ws.filter(w=>fix[w]))].forEach(w=>n.push('الصواب «'+fix[w]+'» بدل «'+w+'»'));
+const c={};ws.forEach(w=>{if(w.length>3)c[w]=(c[w]||0)+1});Object.entries(c).filter(x=>x[1]>3).forEach(x=>n.push('كلمة «'+x[0]+'» تكررت '+x[1]+' مرات؛ نوّع ألفاظك.'));
+if(!n.length)n.push('لا ملاحظات في هذا الفحص السريع. اعرض موضوعك على معلمك للتقييم الكامل.');
+b.innerHTML=`<p><strong>عدد الكلمات:</strong> ${ws.length}</p><ul style="margin-right:1.2rem;margin-top:.4rem">${n.map(x=>'<li>'+x+'</li>').join('')}</ul>`;b.style.display='block'}
+/* البطاقات */
+const cards=[['ما إعراب الاسم الواقع بعد «لولا»؟','مبتدأ مرفوع، وخبره محذوف وجوبًا.'],['ما أفعال المقاربة؟','كاد وأوشك وكرب.'],['ما نوعا الاستعارة؟','تصريحية: يُذكر المشبه به. ومكنية: يُحذف المشبه به ويبقى لازمه.'],['ما الطباق؟','الجمع بين الشيء وضده، مثل: الليل والنهار.'],['ما الجناس؟','تشابه لفظين في النطق مع اختلاف المعنى.'],['ماذا تعمل «إنّ» في الجملة الاسمية؟','تنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها.'],['ما المفعول لأجله؟','مصدر منصوب يبين سبب وقوع الفعل ويجيب عن «لماذا؟».'],['كيف يُبنى المنادى المفرد العلم؟','على ما يُرفع به، مثل: يا محمدُ.']];
+let ci=0;
+function nextCard(){ci=(ci+1)%cards.length;$('flashcardEl').classList.remove('flipped');setTimeout(()=>{$('cardFront').textContent=cards[ci][0];$('cardBack').textContent=cards[ci][1]},250)}
+/* المؤقت */
+let ts=1500,ti=null;
+function tui(){$('timerDisplay').textContent=String(Math.floor(ts/60)).padStart(2,'0')+':'+String(ts%60).padStart(2,'0')}
+function startTimer(){if(ti)return;ti=setInterval(()=>{if(ts>0){ts--;tui()}else{clearInterval(ti);ti=null;showToast('⏰ انتهت الجلسة! خذ استراحة قصيرة.')}},1000)}
+function resetTimer(){clearInterval(ti);ti=null;ts=1500;tui()}
+/* موعد الامتحان */
+function examUI(){const d=st.get('m_exam','');$('examDate').value=d;const e=$('examCountdown');if(!d){e.textContent='حدّد موعد امتحانك';return}const n=Math.ceil((new Date(d)-new Date())/864e5);e.textContent=n>0?'⏳ متبقي '+n+' يومًا':'📅 حان موعد الامتحان'}
+$('examDate').onchange=e=>{st.set('m_exam',e.target.value);examUI();plan()};
+/* بنك الأسئلة */
+const Q={nahw:[
+{q:'«لولا العلمُ لانتشر الجهلُ» — إعراب «العلم»:',o:['فاعل مرفوع','مبتدأ مرفوع','اسم لولا منصوب'],a:1,e:'بعد «لولا» يأتي مبتدأ خبره محذوف وجوبًا.'},
+{q:'«أصبحنا وأصبح الملكُ لله» — نوع «أصبح» في الأولى والثانية:',o:['تامة ثم ناقصة','ناقصة ثم تامة','كلتاهما ناقصة'],a:0,e:'الأولى بمعنى دخلنا في الصباح فهي تامة، والثانية لها اسم وخبر فهي ناقصة.'},
+{q:'«كاد المطرُ يهطلُ» — «كاد» من أفعال:',o:['المقاربة','الرجاء','الشروع'],a:0,e:'كاد وأخواتها تدل على قرب وقوع الخبر.'},
+{q:'«لن يخيبَ المجتهدُ» — علامة نصب «يخيب»:',o:['الفتحة','الياء','حذف النون'],a:0,e:'المضارع الصحيح الآخر يُنصب بالفتحة بعد «لن».'}],
+balagha:[
+{q:'«الكتابُ صديقٌ وفيٌّ» — نوع الصورة البيانية:',o:['تشبيه بليغ','استعارة تصريحية','مجاز مرسل'],a:0,e:'حُذفت الأداة ووجه الشبه.'},
+{q:'المحسن البديعي بين «الليل» و«النهار»:',o:['جناس تام','طباق إيجاب','سجع'],a:1,e:'جمع الكلمتين بين الشيء وضده طباق إيجاب.'},
+{q:'«ضحكت الأرضُ بالزهور» — نوع الاستعارة:',o:['مكنية','تصريحية','تمثيلية'],a:0,e:'حُذف المشبه به (الإنسان) وبقي لازمه (الضحك).'},
+{q:'«فلانٌ كثيرُ الرماد» كناية عن:',o:['الكرم','الفقر','الشجاعة'],a:0,e:'كثرة الرماد تدل على كثرة الطبخ للضيوف.'}],
+adab:[
+{q:'من أشهر شعراء المعلقات في العصر الجاهلي:',o:['امرؤ القيس','أحمد شوقي','حافظ إبراهيم'],a:0,e:'امرؤ القيس صاحب معلقة «قفا نبك».'},
+{q:'اتسمت مدرسة الإحياء والبعث بـ:',o:['الغموض والرمزية','محاكاة القدماء في الوزن والقافية','الشعر المرسل'],a:1,e:'أحيت أسلوب الشعر القديم متأثرة بالقدماء.'},
+{q:'من أسّس جماعة أبولو؟',o:['أحمد زكي أبو شادي','العقاد','المازني'],a:0,e:'أسسها أحمد زكي أبو شادي سنة 1932.'},
+{q:'من لُقّب بأمير الشعراء؟',o:['أحمد شوقي','حافظ إبراهيم','البارودي'],a:0,e:'بُويع أحمد شوقي بإمارة الشعر سنة 1927.'}]};
+countUp($('stQ'),Object.values(Q).reduce((t,x)=>t+x.length,0));countUp($('stL'),total);
+let cur=[],ans={},locked=false;
+function loadQuiz(){const b=$('quizBranch').value;locked=false;ans={};$('quizScoreBox').style.display='none';$('subBtn').textContent='تصحيح الإجابات';
+cur=Q[b].map((it,k)=>{const ix=it.o.map((_,i)=>i).sort(()=>Math.random()-.5);return{id:b+k,q:it.q,e:it.e,o:ix.map(i=>it.o[i]),a:ix.indexOf(it.a)}});
+$('quizContainer').innerHTML=cur.map((it,qi)=>`<div style="margin-bottom:1.1rem"><p style="font-weight:700;margin-bottom:.5rem">${qi+1}. ${it.q}</p>${it.o.map((o,oi)=>`<button class="quiz-option" onclick="selectOpt(${qi},${oi},this)">${o}</button>`).join('')}<p class="qx"></p></div>`).join('')}
+function selectOpt(q,o,btn){if(locked)return;ans[q]=o;btn.parentElement.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+function submitQuiz(){if(locked){loadQuiz();return}
+if(Object.keys(ans).length<cur.length){showToast('⚠️ أجب عن كل الأسئلة أولًا');return}
+locked=true;let ok=0;
+$('quizContainer').querySelectorAll(':scope>div').forEach((d,qi)=>{const bs=d.querySelectorAll('.quiz-option'),it=cur[qi];bs[it.a].classList.add('correct');if(ans[qi]===it.a){ok++;W.delete(it.id)}else{bs[ans[qi]].classList.add('wrong');W.add(it.id)}d.querySelector('.qx').textContent=it.e});
+st.set('m_wrong',[...W]);const b=$('quizBranch').value,best=st.get('m_best',{});let gain=0;
+if(best[b]==null||ok>best[b]){gain=(ok-(best[b]||0))*50;best[b]=ok;st.set('m_best',best)}
+renderAch();
+const box=$('quizScoreBox');box.innerHTML=`<strong>نتيجتك:</strong> ${ok} من ${cur.length}. `+(gain?`أُضيفت <strong>${gain} نقطة</strong> لتحسّن نتيجتك.`:'لا نقاط جديدة؛ تُحتسب النقاط عند تحسين أفضل نتيجة لك.');box.style.display='block';
+$('subBtn').textContent='اختبار جديد'}
+/* الإنجازات */
+const BN={nahw:'النحو',balagha:'البلاغة',adab:'الأدب'};
+function renderAch(){plan();const best=st.get('m_best',{}),pts=Object.values(best).reduce((t,x)=>t+x,0)*50;$('studentPoints').textContent=pts;
+$('ach').innerHTML=`<p><strong>${S.name}</strong> · ${S.grade}</p><p>النقاط: <strong style="color:var(--gold)">${pts}</strong></p><p>الدروس المنجزة: <strong>${done.size}</strong> من ${total}</p>`+Object.keys(BN).map(k=>`<p>أفضل نتيجة في ${BN[k]}: ${best[k]!=null?best[k]+' من '+Q[k].length:'لم تبدأ بعد'}</p>`).join('')+exHist()}
+(function(){const t=new Date().toDateString(),k=st.get('m_streak',{d:'',n:0});if(k.d!==t){const y=new Date(Date.now()-864e5).toDateString();k.n=k.d===y?k.n+1:1;k.d=t;st.set('m_streak',k)}$('streak').textContent=k.n})();
+function plan(){const d=st.get('m_exam',''),left=total-done.size,p=$('planner');if(!d){p.textContent='📅 حدّد موعد امتحانك لأحسب لك خطة المذاكرة اليومية.';return}const n=Math.ceil((new Date(d)-new Date())/864e5);p.textContent=n<=0?'📅 حان موعد امتحانك. راجع أخطاءك وحل الامتحانات المؤقتة.':left===0?'🎉 أنهيت كل الدروس! خصص الأيام المتبقية للمراجعة وحل الامتحانات.':'📅 متبقي '+left+' درسًا في '+n+' يومًا؛ أنجز نحو '+Math.max(1,Math.ceil(left/n))+' درسًا يوميًا.'}
+function openLesson(k){const t=k.split('|')[1];$('lsTitle').textContent=t;$('lsBody').innerHTML=LES[t].map(x=>'<p style="margin:.6rem 0">'+x+'</p>').join('');const b=$('lsDone'),u=()=>b.textContent=done.has(k)?'✓ أنجزته (إلغاء)':'أنهيت الدرس ✓';u();b.onclick=()=>{const i=document.querySelector('input[data-k="'+k+'"]');i.checked=!i.checked;i.dispatchEvent(new Event('change',{bubbles:true}));u()};openModal('lessonModal')}
+let ex=null;
+function mix(it,id){const ix=it.o.map((_,i)=>i).sort(()=>Math.random()-.5);return{id,q:it.q,e:it.e,o:ix.map(i=>it.o[i]),a:ix.indexOf(it.a)}}
+function startExam(mode){let pool=[];Object.entries(Q).forEach(([b,l])=>l.forEach((it,i)=>pool.push(mix(it,b+i))));
+if(mode==='wrong'){pool=pool.filter(x=>W.has(x.id));if(!pool.length){showToast('لا أخطاء محفوظة. أحسنت!');return}}
+pool.sort(()=>Math.random()-.5);if(ex)clearInterval(ex.h);ex={items:pool,ans:{},mode,t:600,done:false};
+$('exTitle').textContent=mode==='full'?'⏱️ امتحان مؤقت (10 دقائق)':'🔁 مراجعة أخطائي';$('exRes').style.display='none';$('exBtn').style.display='';
+$('exBody').innerHTML=pool.map((it,qi)=>`<div class="exq" style="margin:1rem 0"><p style="font-weight:700;margin-bottom:.5rem">${qi+1}. ${it.q}</p>${it.o.map((o,oi)=>`<button class="quiz-option" onclick="exPick(${qi},${oi},this)">${o}</button>`).join('')}<p class="qx"></p></div>`).join('');
+const tm=$('exTimer');
+if(mode==='full'){tm.style.display='';const tk=()=>{tm.textContent='⏳ '+String(Math.floor(ex.t/60)).padStart(2,'0')+':'+String(ex.t%60).padStart(2,'0')};tk();ex.h=setInterval(()=>{if(!$('examModal').classList.contains('open')){clearInterval(ex.h);return}ex.t--;tk();if(ex.t<=0)finishExam()},1000)}else tm.style.display='none';
+openModal('examModal')}
+function exPick(q,o,b){if(ex.done)return;ex.ans[q]=o;b.parentElement.querySelectorAll('.quiz-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function finishExam(){if(!ex||ex.done)return;ex.done=true;clearInterval(ex.h);let ok=0;
+$('exBody').querySelectorAll('.exq').forEach((d,qi)=>{const it=ex.items[qi],bs=d.querySelectorAll('.quiz-option');bs[it.a].classList.add('correct');if(ex.ans[qi]===it.a){ok++;W.delete(it.id)}else{if(ex.ans[qi]!=null)bs[ex.ans[qi]].classList.add('wrong');W.add(it.id)}d.querySelector('.qx').textContent=it.e});
+st.set('m_wrong',[...W]);const n=ex.items.length;
+if(ex.mode==='full'){const h=st.get('m_exams',[]);h.push({d:new Date().toLocaleDateString('ar-EG'),s:ok,n});st.set('m_exams',h.slice(-10))}
+const r=$('exRes');r.innerHTML='<strong>نتيجتك: '+ok+' من '+n+'</strong> ('+Math.round(100*ok/n)+'%). '+(ok===n?'ممتاز!':'حُفظت الأسئلة الخاطئة لتراجعها من «راجع أخطائي».');r.style.display='block';$('exBtn').style.display='none';renderAch();if(ok/n>=.8)celebrate('🏆','أداء رائع!',ok+' من '+n+'، واصل التقدم.')}
+function closeExam(){if(ex)clearInterval(ex.h);closeModal('examModal')}
+function exHist(){const h=st.get('m_exams',[]).slice(-5).reverse();return '<h4 style="margin:.8rem 0 .3rem;color:var(--gold)">نتائج امتحاناتي</h4>'+(h.length?h.map(x=>'<p>'+x.d+': '+x.s+' من '+x.n+'</p>').join(''):'<p>لم تدخل امتحانًا بعد.</p>')+'<p>أخطاء للمراجعة: '+W.size+'</p><p>محاضرات شاهدتها: '+WATCH.size+' من '+LECTURES.length+'</p>'}
+showStudent();showSamp();examUI();loadQuiz();prog();
+const toolHome=$('tab-ai').parentElement;
+document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+function openTool(id,t){const body=$('toolBody');[...body.children].forEach(c=>{c.classList.remove('active');toolHome.appendChild(c)});$('toolTitle').textContent=t;const pn=$(id);pn.classList.add('active');body.appendChild(pn);openModal('toolModal')}
+function celebrate(e,t,m){$('celebEmo').textContent=e;$('celebT').textContent=t;$('celebM').textContent=m;openModal('celebModal');for(let i=0;i<26;i++){const c=document.createElement('span');c.className='conf';c.textContent=['🎉','✨','⭐','🌊'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}}
+document.querySelectorAll('.modal-box').forEach(b=>{const m=b.parentElement,x=document.createElement('button');x.className='x';x.type='button';x.textContent='✕';x.setAttribute('aria-label','إغلاق');x.onclick=()=>m.id==='examModal'?closeExam():m.classList.remove('open');b.prepend(x)});
+document.documentElement.classList.add('js');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.section-title,.card,.step,.tool').forEach((el,i)=>{el.classList.add('reveal');if(el.classList.contains('tool'))el.style.animationDelay=(i%7)*70+'ms';io?io.observe(el):el.classList.add('in')});
+function embed(u){u=String(u);if(!/^https:\/\//.test(u))return null;let m;
+if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/))return{t:'f',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&modestbranding=1'};
+if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{t:'f',src:'https://player.vimeo.com/video/'+m[1]};
+if(/^https:\/\/iframe\.mediadelivery\.net\//.test(u))return{t:'f',src:u};
+if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return{t:'v',src:u};return null}
+function renderLec(){const g=$('lecGrade').value,L=LECTURES.filter(x=>g==='all'||x.g===g);
+$('lecList').innerHTML=L.length?L.map(x=>`<div class="card course-card" style="display:flex"><div><span class="course-tag">${esc(RAW[x.g]?RAW[x.g][0]:'')}</span><h3>${esc(x.title)}</h3><p>${esc(x.t)}</p></div><div class="course-footer"><span class="price">${WATCH.has(x.id)?'✓ شاهدتها':''}</span><button class="btn btn-primary" onclick="openVideo(${LECTURES.indexOf(x)})">▶️ شاهد</button></div></div>`).join(''):'<div class="card" style="grid-column:1/-1;text-align:center"><div style="font-size:2.2rem">🎬</div><p><strong>لا توجد محاضرات منشورة بعد</strong></p><p style="color:var(--text-muted)">سيرفع المعلم المحاضرات هنا قريبًا.</p></div>'}
+let cl=null;
+function openVideo(i){const x=LECTURES[i],e=x&&embed(x.url);if(!e){showToast('رابط المحاضرة غير صالح');return}cl=x;$('vTitle').textContent=x.title;const sg=$('vStage');sg.innerHTML='';
+if(e.t==='f'){const f=document.createElement('iframe');f.src=e.src;f.allow='autoplay;encrypted-media;picture-in-picture;fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';sg.appendChild(f);$('vSpeed').innerHTML='<span style="color:var(--text-muted);font-size:.88rem">لا يظهر الفيديو؟ </span><a class="btn btn-outline" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+esc(x.url)+'">افتحه على يوتيوب ↗</a>'}
+else{const v=document.createElement('video'),pos=st.get('m_pos',{});v.src=e.src;v.controls=true;v.controlsList='nodownload';v.preload='metadata';v.addEventListener('contextmenu',ev=>ev.preventDefault());v.addEventListener('loadedmetadata',()=>{if(pos[x.id])v.currentTime=pos[x.id]});v.addEventListener('timeupdate',()=>{pos[x.id]=Math.floor(v.currentTime);st.set('m_pos',pos);if(v.duration&&v.currentTime/v.duration>.9&&!WATCH.has(x.id))markWatched(true)});sg.appendChild(v);$('vSpeed').innerHTML=[.75,1,1.25,1.5,2].map(r=>`<button class="btn btn-outline" style="margin:.15rem" onclick="document.querySelector('#vStage video').playbackRate=${r}">${r}×</button>`).join('')}
+const w=document.createElement('div');w.className='vmark';w.textContent=S.name+' · '+S.grade;sg.appendChild(w);
+const nt=st.get('m_notes',{});$('vNotes').value=nt[x.id]||'';$('vNotes').oninput=()=>{nt[x.id]=$('vNotes').value;st.set('m_notes',nt)};vBtn();openModal('vidModal')}
+function vBtn(){$('vDone').textContent=WATCH.has(cl.id)?'✓ تمت المشاهدة (إلغاء)':'أنهيت المشاهدة ✓'}
+function markWatched(on){on?WATCH.add(cl.id):WATCH.delete(cl.id);st.set('m_watched',[...WATCH]);vBtn();renderLec();renderAch()}
+function toggleWatched(){markWatched(!WATCH.has(cl.id))}
+new MutationObserver(()=>{if(!$('vidModal').classList.contains('open'))$('vStage').innerHTML=''}).observe($('vidModal'),{attributes:true,attributeFilter:['class']});
+$('lecGrade').onchange=renderLec;renderLec();
+function countUp(el,n){if(!n){el.textContent=n;return}let c=0;const k=Math.max(1,Math.ceil(n/30)),h=setInterval(()=>{c=Math.min(n,c+k);el.textContent=c;if(c>=n)clearInterval(h)},40)}
+(function(){const P=['تعلّم النحو بسهولة','ذاكر البلاغة بذكاء','اختبر نفسك وراجع أخطاءك','تابع تقدمك يومًا بيوم'],el=$('typed');let i=0,j=0,d=1;function tk(){const w=P[i];j+=d;el.textContent=w.slice(0,j);let t=90;if(d===1&&j===w.length){d=-1;t=1400}else if(d===-1&&j===0){d=1;i=(i+1)%P.length;t=300}setTimeout(tk,t)}tk()})();
+(function(){const b=document.createElement('div');b.className='bubbles';for(let i=0;i<14;i++){const e=document.createElement('span'),z=14+Math.random()*40;e.style.width=e.style.height=z+'px';e.style.left=Math.random()*100+'%';e.style.animationDuration=(10+Math.random()*14)+'s';e.style.animationDelay=(-Math.random()*20)+'s';b.appendChild(e)}document.body.appendChild(b)})();
+setTimeout(()=>{const e=$('splash');if(e)e.remove()},2100);
+document.addEventListener('scroll',()=>{const h=document.documentElement;$('sp').style.width=(100*h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+'%';$('topBtn').style.display=h.scrollTop>500?'grid':'none'},{passive:true});
+function sitems(){const a=[];Object.entries(RAW).forEach(([g,[n,txt]])=>txt.split(';').forEach(x=>{x.split('|')[1].split(',').forEach(t=>a.push({k:'📘',t,sub:n,f:()=>{if(LES[t])openLesson(g+'|'+t);else{$('courses').scrollIntoView({behavior:'smooth'});showToast('الدرس «'+t+'» في قائمة المنهج')}}}))}));
+[['🧩','الإعراب التفاعلي','tab-ai'],['📖','المعجم المصغّر','tab-dict'],['✍️','فحص التعبير','tab-essay'],['🗂️','بطاقات الاستذكار','tab-cards'],['⏱️','مؤقت المذاكرة','tab-code']].forEach(([k,t,id])=>a.push({k,t,sub:'أداة',f:()=>openTool(id,k+' '+t)}));
+a.push({k:'📝',t:'امتحان مؤقت',sub:'أداة',f:()=>startExam('full')},{k:'🔁',t:'راجع أخطائي',sub:'أداة',f:()=>startExam('wrong')});
+LECTURES.forEach((l,i)=>a.push({k:'🎬',t:l.title,sub:'محاضرة',f:()=>openVideo(i)}));return a}
+function rs(){const q=$('sq').value.trim(),L=sitems().filter(x=>!q||x.t.includes(q)).slice(0,8),r=$('sr');r.innerHTML='';L.forEach(x=>{const b=document.createElement('button');b.className='sres';b.type='button';b.textContent=x.k+' '+x.t+' — '+x.sub;b.onclick=()=>{closeModal('searchModal');x.f()};r.appendChild(b)});if(!L.length)r.textContent='لا نتائج.'}
+function openSearch(){openModal('searchModal');$('sq').value='';rs();setTimeout(()=>$('sq').focus(),60)}
+$('sq').oninput=rs;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();openSearch()}});
+function openProfile(){const pct=total?Math.round(100*done.size/total):0,best=st.get('m_best',{}),pts=Object.values(best).reduce((t,x)=>t+x,0)*50,k=st.get('m_streak',{n:0});
+$('pName').textContent=S.name;$('ringT').textContent='0%';$('ring').setAttribute('stroke-dashoffset',390);
+$('pStats').innerHTML='<p>'+S.grade+'</p><p>النقاط: <strong style="color:var(--gold)">'+pts+'</strong> · أيام متتالية: <strong>'+k.n+'</strong></p><p>الدروس المنجزة: '+done.size+' من '+total+' · المحاضرات: '+WATCH.size+'</p>';
+openModal('profModal');setTimeout(()=>{$('ring').setAttribute('stroke-dashoffset',390*(1-pct/100));$('ringT').textContent=pct+'%'},120)}
+if(!st.get('m_welcome',0)){openModal('welcomeModal');st.set('m_welcome',1)}
+</script>
+</body>
+</html>
